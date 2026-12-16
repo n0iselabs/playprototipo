@@ -10,33 +10,102 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AcessoriosRouteImport } from './routes/acessorios'
+import { Route as CelularesRouteImport } from './routes/celulares'
+import { Route as EletronicosRouteImport } from './routes/eletronicos'
+import { Route as GamesRouteImport } from './routes/games'
+import { Route as CelularIdRouteImport } from './routes/celular.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AcessoriosRoute = AcessoriosRouteImport.update({
+  id: '/acessorios',
+  path: '/acessorios',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CelularesRoute = CelularesRouteImport.update({
+  id: '/celulares',
+  path: '/celulares',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EletronicosRoute = EletronicosRouteImport.update({
+  id: '/eletronicos',
+  path: '/eletronicos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GamesRoute = GamesRouteImport.update({
+  id: '/games',
+  path: '/games',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CelularIdRoute = CelularIdRouteImport.update({
+  id: '/celular/$id',
+  path: '/celular/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/acessorios': typeof AcessoriosRoute
+  '/celulares': typeof CelularesRoute
+  '/eletronicos': typeof EletronicosRoute
+  '/games': typeof GamesRoute
+  '/celular/$id': typeof CelularIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/acessorios': typeof AcessoriosRoute
+  '/celulares': typeof CelularesRoute
+  '/eletronicos': typeof EletronicosRoute
+  '/games': typeof GamesRoute
+  '/celular/$id': typeof CelularIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/acessorios': typeof AcessoriosRoute
+  '/celulares': typeof CelularesRoute
+  '/eletronicos': typeof EletronicosRoute
+  '/games': typeof GamesRoute
+  '/celular/$id': typeof CelularIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/acessorios'
+    | '/celulares'
+    | '/eletronicos'
+    | '/games'
+    | '/celular/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/acessorios'
+    | '/celulares'
+    | '/eletronicos'
+    | '/games'
+    | '/celular/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/acessorios'
+    | '/celulares'
+    | '/eletronicos'
+    | '/games'
+    | '/celular/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AcessoriosRoute: typeof AcessoriosRoute
+  CelularesRoute: typeof CelularesRoute
+  EletronicosRoute: typeof EletronicosRoute
+  GamesRoute: typeof GamesRoute
+  CelularIdRoute: typeof CelularIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +117,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/acessorios': {
+      id: '/acessorios'
+      path: '/acessorios'
+      fullPath: '/acessorios'
+      preLoaderRoute: typeof AcessoriosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/celulares': {
+      id: '/celulares'
+      path: '/celulares'
+      fullPath: '/celulares'
+      preLoaderRoute: typeof CelularesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/eletronicos': {
+      id: '/eletronicos'
+      path: '/eletronicos'
+      fullPath: '/eletronicos'
+      preLoaderRoute: typeof EletronicosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/games': {
+      id: '/games'
+      path: '/games'
+      fullPath: '/games'
+      preLoaderRoute: typeof GamesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/celular/$id': {
+      id: '/celular/$id'
+      path: '/celular/$id'
+      fullPath: '/celular/$id'
+      preLoaderRoute: typeof CelularIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AcessoriosRoute: AcessoriosRoute,
+  CelularesRoute: CelularesRoute,
+  EletronicosRoute: EletronicosRoute,
+  GamesRoute: GamesRoute,
+  CelularIdRoute: CelularIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

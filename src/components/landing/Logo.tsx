@@ -1,18 +1,20 @@
-import logo from "@/assets/play-logo-branco.png.asset.json";
+import logo from "@/assets/play-logo-branco.svg";
+import symbol from "@/assets/play-simbolo-branco.svg";
 import { cn } from "@/lib/utils";
 
 type LogoProps = {
   className?: string;
+  compact?: boolean;
 };
 
-export function Logo({ className }: LogoProps) {
+export function Logo({ className, compact }: LogoProps) {
   return (
     <img
-      src={logo.url}
+      src={compact ? symbol : logo}
       alt="PLAY Equipamentos Eletrônicos"
       className={cn("h-auto w-[140px] max-w-none", className)}
-      width={1664}
-      height={832}
+      width={832}
+      height={compact ? 346 : 416}
     />
   );
 }

@@ -6,42 +6,50 @@ export function whatsappUrl(message: string) {
 }
 
 export const navigation = [
-  { label: "Games", href: "#games" },
-  { label: "Celulares", href: "#celulares" },
-  { label: "Assistência", href: "#assistencia" },
-  { label: "Lojas", href: "#lojas" },
-];
-
-export const heroOptions = [
-  { id: "ps5", label: "PS5", message: "Oi, PLAY! Quero um PS5. Sou da cidade de: " },
-  { id: "jogo", label: "Jogo", message: "Oi, PLAY! Procuro o jogo: " },
-  { id: "console", label: "Console", message: "Oi, PLAY! Procuro o console: " },
-  { id: "celular", label: "Celular", message: "Oi, PLAY! Procuro o celular: " },
-  {
-    id: "conserto",
-    label: "Conserto",
-    message: "Oi, PLAY! Preciso de assistência. O aparelho e o problema são: ",
-  },
+  { label: "Celulares", to: "/celulares" },
+  { label: "Games", to: "/games" },
+  { label: "Acessórios", to: "/acessorios" },
+  { label: "Eletrônicos", to: "/eletronicos" },
+  { label: "Lojas", to: "/", hash: "lojas" },
 ] as const;
+
+export const messages = {
+  ps5: "Oi, PLAY! Quero um PS5. Sou da cidade de: ",
+  jogo: "Oi, PLAY! Procuro o jogo: ",
+  console: "Oi, PLAY! Procuro o console: ",
+  celular: "Oi, PLAY! Procuro o celular: ",
+  conserto: "Oi, PLAY! Preciso de assistência. O aparelho e o problema são: ",
+};
+
+import ps5Balcao from "@/assets/photos/ps5-balcao.webp";
+import ps5Caixas from "@/assets/photos/ps5-caixas.webp";
 
 export const games = [
   {
     title: "PS5",
     description: "Consoles, controle DualSense e pacotes com jogo. Pergunte o que está disponível.",
     action: "Quero um PS5",
-    message: heroOptions[0].message,
+    message: messages.ps5,
+    photo: {
+      src: ps5Balcao,
+      alt: "PS5 com jogos e controle no balcão da PLAY",
+      width: 287,
+      height: 510,
+    },
   },
   {
     title: "Jogos",
     description: "Diga qual você procura.",
     action: "Perguntar por um jogo",
-    message: heroOptions[1].message,
+    message: messages.jogo,
+    photo: null,
   },
   {
     title: "Consoles e controles",
     description: "Conte o que você quer e veja o que há na loja.",
     action: "Consultar",
-    message: heroOptions[2].message,
+    message: messages.console,
+    photo: { src: ps5Caixas, alt: "Caixas de PS5 expostas na PLAY", width: 382, height: 510 },
   },
 ] as const;
 
@@ -54,7 +62,7 @@ export const deliverySteps = [
 export const faqItems = [
   {
     question: "Entregam na minha cidade?",
-    answer: "Há entrega no ABC. Envie seu bairro e cidade para confirmar custo e prazo.",
+    answer: "A entrega é grátis. Envie seu bairro e cidade para confirmar a região e o prazo.",
   },
   {
     question: "Posso parcelar?",

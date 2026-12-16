@@ -1,20 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { Assistance } from "@/components/landing/Assistance";
+import { Areas } from "@/components/landing/Areas";
 import { Delivery } from "@/components/landing/Delivery";
 import { Faq } from "@/components/landing/Faq";
 import { FinalCta } from "@/components/landing/FinalCta";
-import { Footer } from "@/components/landing/Footer";
-import { Games } from "@/components/landing/Games";
-import { Header } from "@/components/landing/Header";
 import { Hero } from "@/components/landing/Hero";
-import { MobileCta } from "@/components/landing/MobileCta";
-import { Phones } from "@/components/landing/Phones";
+import { PhoneShowcase } from "@/components/landing/PhoneShowcase";
+import { Reviews } from "@/components/landing/Reviews";
+import { Shell } from "@/components/landing/Shell";
 import { Stores } from "@/components/landing/Stores";
-import { Trust } from "@/components/landing/Trust";
 
-const title = "PLAY Equipamentos Eletrônicos | PS5, jogos e celulares";
-const description = "PS5, jogos, celulares e assistência técnica. Lojas em Rio Grande da Serra com entrega no ABC.";
+const title = "PLAY Equipamentos Eletrônicos | Apple, Xiaomi, games e assistência";
+const description =
+  "Apple, Xiaomi, games e assistência técnica. Lojas em Rio Grande da Serra com entrega no ABC.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -33,21 +31,15 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
-    <>
-      <Header />
-      <main>
-        <Hero />
-        <Games />
-        <Phones />
-        <Assistance />
-        <Trust />
-        <Delivery />
-        <Stores />
-        <Faq />
-        <FinalCta />
-      </main>
-      <Footer />
-      <MobileCta />
-    </>
+    <Shell>
+      <Hero />
+      <PhoneShowcase />
+      <Areas />
+      <Reviews />
+      <Delivery />
+      <Stores />
+      <Faq />
+      <FinalCta />
+    </Shell>
   );
 }

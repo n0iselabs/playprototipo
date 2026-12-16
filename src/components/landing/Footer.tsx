@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Instagram } from "lucide-react";
 
 import { INSTAGRAM_URL, WHATSAPP_NUMBER } from "@/data/play";
@@ -6,17 +7,20 @@ import { Logo } from "./Logo";
 
 export function Footer() {
   return (
-    <footer className="on-dark bg-night pb-28 pt-14 text-paper md:pb-14">
+    <footer className="on-dark bg-night pb-24 pt-14 text-paper md:pb-14">
       <div className="site-container">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <a href="#inicio" aria-label="Voltar ao início" className="inline-block">
+          <div data-anim="up" className="lg:col-span-5">
+            <Link to="/" aria-label="Voltar ao início" className="inline-block">
               <Logo className="w-[180px]" />
-            </a>
+            </Link>
             <p className="mt-5 text-paper/65">Rio Grande da Serra, SP</p>
           </div>
           <div className="flex flex-col items-start gap-2 lg:col-span-3">
-            <a href={`tel:+${WHATSAPP_NUMBER}`} className="inline-flex min-h-12 items-center font-display text-xl font-extrabold">
+            <a
+              href={`tel:+${WHATSAPP_NUMBER}`}
+              className="inline-flex min-h-12 items-center font-display text-xl font-extrabold"
+            >
               (11) 96079-9787
             </a>
             <a
