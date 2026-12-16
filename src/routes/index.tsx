@@ -1,23 +1,53 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { Assistance } from "@/components/landing/Assistance";
+import { Delivery } from "@/components/landing/Delivery";
+import { Faq } from "@/components/landing/Faq";
+import { FinalCta } from "@/components/landing/FinalCta";
+import { Footer } from "@/components/landing/Footer";
+import { Games } from "@/components/landing/Games";
+import { Header } from "@/components/landing/Header";
+import { Hero } from "@/components/landing/Hero";
+import { MobileCta } from "@/components/landing/MobileCta";
+import { Phones } from "@/components/landing/Phones";
+import { Stores } from "@/components/landing/Stores";
+import { Trust } from "@/components/landing/Trust";
+
+const title = "PLAY Equipamentos Eletrônicos | PS5, jogos e celulares";
+const description = "PS5, jogos, celulares e assistência técnica. Lojas em Rio Grande da Serra com entrega no ABC.";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { name: "robots", content: "noindex, nofollow" },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <Header />
+      <main>
+        <Hero />
+        <Games />
+        <Phones />
+        <Assistance />
+        <Trust />
+        <Delivery />
+        <Stores />
+        <Faq />
+        <FinalCta />
+      </main>
+      <Footer />
+      <MobileCta />
+    </>
   );
 }

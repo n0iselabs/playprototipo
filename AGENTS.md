@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture
+
+- Keep each PLAY landing-page section in its own component under `src/components/landing`, with shared business copy and contact data in `src/data/play.ts`, so real photos and future content changes stay isolated to the relevant section.
